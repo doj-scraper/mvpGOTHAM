@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Flight model for tracking aircraft positions
+// In production with PostGIS, this would use geography(Point, 4326)
+// and a GIST index for fast bounding box queries
+model Flight {
+  id          String   @id @default(cuid())
+  icao24      String   @unique // ICAO 24-bit address (unique aircraft identifier)
+  callsign    String?  // Flight callsign (e.g., "UAL123")
+  origin      String?  // Origin airport ICAO code
+  destination String?  // Destination airport ICAO code
+  
+  // Position data (stored as decimals for SQLite, would be PostGIS Point in production)
+  longitude   Float    // Longitude in WGS84
+  latitude    Float    // Latitude in WGS84
+  altitude    Float?   // Altitude in meters
+  geoAltitude Float?   // Geometric altitude in meters
+  groundSpeed Float?   // Ground speed in m/s
+  track       Float?   // True track in degrees
+  verticalRate Float?  // Vertical rate in m/s
+  
+  // Aircraft info
+  onGround    Boolean  @default(false)
+  squawk      String?  // Transponder squawk code
+  spi         Boolean  @default(false) // Special purpose indicator
+  category    String?  // Aircraft category
+  
+  // Metadata
+  lastContact DateTime // Last contact timestamp
+  dataSource  String   @default("opensky") // Data source
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([longitude, latitude]) // Spatial index equivalent for SQLite
+  @@index([icao24])
+  @@index([callsign])
+  @@index([updatedAt])
+}
+
+// Cache for API responses
+model FlightCache {
+  id        String   @id @default(cuid())
+  cacheKey  String   @unique
+  data      String   // JSON stringified response
+  fetchedAt DateTime @default(now())
+  expiresAt DateTime
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
