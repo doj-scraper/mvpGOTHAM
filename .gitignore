@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+mini-services/backend/node_modules/
+
+# next.js
+.next/
+out/
+
+# logs
+*.log
+dev.log
+server.log
+
+# env
+.env
+.env.*
+!.env.example
+
+# prisma/sqlite artifacts
+db/*.db
+
+# vercel
+.vercel/
+
+# misc
+.DS_Store

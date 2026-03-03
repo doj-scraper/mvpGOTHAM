@@ -6,7 +6,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import DeckGL from '@deck.gl/react';
 import { ScatterplotLayer } from '@deck.gl/layers';
 import { HeatmapLayer } from '@deck.gl/aggregation-layers';
-import { MapView } from '@deck.gl/core';
+import { Layer, MapView } from '@deck.gl/core';
 import { fetchFlights, FlightFeature, FlightsResponse } from '@/lib/api/flights';
 
 interface FlightMapProps {
@@ -166,7 +166,7 @@ export default function FlightMap({ className }: FlightMapProps) {
   }, []);
 
   // Create Deck.gl layers
-  const layers = [];
+  const layers: Layer[] = [];
 
   // Heatmap layer for aggregated data (when zoomed out)
   if (isAggregated && FLAGS.ENABLE_HEATMAP && flights.length > 0) {

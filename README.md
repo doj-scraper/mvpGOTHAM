@@ -1,141 +1,104 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# GOTHAM MVP — Aviation Security Situational Awareness
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+GOTHAM is an MVP security operations interface for real-time aviation monitoring. It visualizes live aircraft telemetry on an interactive map, supports viewport-aware querying, and is structured for production hardening and Vercel deployment.
 
-## ✨ Technology Stack
+## What this MVP does
 
-This scaffold provides a robust foundation built with:
+- Displays near real-time flight positions on a MapLibre base map.
+- Uses Deck.gl layers for:
+  - **point rendering** at higher zoom levels,
+  - **heatmap aggregation** at lower zoom levels.
+- Polls flight data on an interval and when the map viewport changes.
+- Includes a Prisma schema for persisted flight and cache records.
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+## Tech stack
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+- **Frontend:** Next.js (App Router) + TypeScript + Tailwind CSS
+- **Geospatial UI:** MapLibre GL + Deck.gl
+- **Data + ORM:** Prisma (`sqlite` for local MVP)
+- **Runtime tooling:** Bun-compatible scripts
+- **Deployment target:** Vercel
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+## Project layout
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+```text
+src/
+  app/
+    page.tsx                 # Main map-centric UI
+    layout.tsx               # Metadata + root shell
+    api/route.ts             # Health/sample endpoint
+  components/map/FlightMap.tsx
+  lib/api/flights.ts         # Browser-side API client
+prisma/schema.prisma         # Data model (MVP)
+docs/ARCHITECTURE.md         # System architecture
+AGENTS.md                    # Contributor/agent execution guide
+```
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+## Local development
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
-
-## 🚀 Quick Start
+### 1) Install
 
 ```bash
-# Install dependencies
 bun install
+```
 
-# Start development server
+### 2) Run dev server
+
+```bash
 bun run dev
+```
 
-# Build for production
+Open `http://localhost:3000`.
+
+### 3) Validate quality
+
+```bash
+bun run lint
 bun run build
-
-# Start production server
-bun start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## Environment variables
 
-## 🤖 Powered by Z.ai
+Create `.env.local`:
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
-
-## 📁 Project Structure
-
-```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+```bash
+DATABASE_URL="file:./db/custom.db"
+NEXT_PUBLIC_API_BASE_URL=""
 ```
 
-## 🎨 Available Features & Components
+Notes:
+- `DATABASE_URL` is required by Prisma.
+- `NEXT_PUBLIC_API_BASE_URL` is optional in this MVP because requests currently go to same-origin Next.js API routes.
 
-This scaffold includes a comprehensive set of modern web development tools:
+## Vercel deployment
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+This repo is prepped for Vercel with `vercel.json` and standard Next.js build scripts.
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+### Recommended Vercel settings
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+- Framework preset: **Next.js**
+- Install command: `bun install --frozen-lockfile`
+- Build command: `bun run build`
+- Output directory: **(leave default for Next.js)**
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+### Deploy
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+- Connect the repository in Vercel UI, or
+- Use CLI:
 
-## 🤝 Get Started with Z.ai
+```bash
+vercel
+```
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+## Production hardening backlog (recommended)
 
----
+1. Add authenticated API routes and RBAC for analyst/admin roles.
+2. Move from SQLite to Postgres + PostGIS.
+3. Add ingestion service isolation and queue-based buffering.
+4. Add API rate limiting and request signing for upstream feeds.
+5. Add error monitoring (Sentry) + OpenTelemetry traces.
+6. Add end-to-end smoke tests on each preview deployment.
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+## Notes on generated origins
+
+Some scaffolded files may still reference Z.ai-generated origins in commit history or comments. This documentation reflects the custom GOTHAM MVP project intent and deployment workflow.
